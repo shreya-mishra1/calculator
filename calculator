@@ -1,0 +1,43 @@
+def calculate_grade(average):
+    if average >= 90:
+        return "A"
+    elif average >= 80:
+        return "B"
+    elif average >= 70:
+        return "C"
+    elif average >= 60:
+        return "D"
+    else:
+        return "F"
+
+def student_grade_calculator():
+    print("===== Student Grade Calculator =====")
+
+    try:
+        num_subjects = int(input("Enter number of subjects: "))
+    except ValueError:
+        print("Please enter a valid number.")
+        return
+
+    marks = []
+    for i in range(1, num_subjects + 1):
+        while True:
+            try:
+                score = float(input(f"Enter marks for subject {i}: "))
+                if 0 <= score <= 100:
+                    marks.append(score)
+                    break
+                else:
+                    print("Marks must be between 0 and 100.")
+            except ValueError:
+                print("Enter a valid number.")
+
+    average = sum(marks) / num_subjects
+    grade = calculate_grade(average)
+
+    print("\n===== Result =====")
+    print(f"Average Marks: {average:.2f}")
+    print(f"Final Grade : {grade}")
+
+if _name_ == "_main_":
+    student_grade_calculator()
